@@ -24,3 +24,5 @@ Run `npm run test:security` with Node 24 or newer to test mobile-report behavior
 
 
 Run `npm run test:schema` with Node 24 or newer to check that unsupported schema assertions are absent and inline JSON-LD serialization escapes less-than signs. These checks do not validate all schema semantics or Google rich-result eligibility.
+
+The priority browser smoke test also checks invalid secret lengths and a 16-character hex result. The unindexed-tool smoke test verifies that the rotator and grayscale filter clear a previous download when another image is selected.

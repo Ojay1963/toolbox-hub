@@ -125,7 +125,7 @@ export function Notice({
         ? "border-emerald-200 bg-emerald-50/95 text-emerald-800 dark:border-emerald-800/50 dark:bg-emerald-900/20 dark:text-emerald-300"
         : "border-[color:var(--border)] bg-[color:var(--surface-alt)] text-[color:var(--foreground)]";
 
-  return <div className={`rounded-[1.35rem] border px-4 py-3 text-sm ${toneClass}`}>{children}</div>;
+  return <div role={tone === "error" ? "alert" : undefined} className={`rounded-[1.35rem] border px-4 py-3 text-sm ${toneClass}`}>{children}</div>;
 }
 
 export function OutputBlock({

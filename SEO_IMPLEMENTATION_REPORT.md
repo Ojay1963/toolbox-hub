@@ -55,3 +55,13 @@ The screenshot integration now rejects redirects from the configured service, li
 ## Structured-data and security test continuation
 
 Removed unsupported article author/date, organization founding date/fallback contact, and nonfunctional WebSite search action. Escaped less-than signs in inline JSON-LD. Added four schema regression tests. Added a simulated-clock test confirming screenshot-body cancellation at 15 seconds; this is a unit test, not a live service integration. External screenshot-service protections and production checks remain outstanding.
+
+## Live verification after deployment
+
+On 2026-12-03, read-only checks confirmed that the updated 100 KB compressor copy is live, the homepage and two sampled tool pages returned 200 with expected canonicals and one H1, robots.txt and sitemap.xml returned 200, the sitemap contained 307 unique www HTTPS URLs, and an invalid route returned 404. Non-www HTTPS uses a 307 redirect to www; HTTP non-www takes two hops (308 then 307). See PRODUCTION_READINESS.md for limitations. These findings do not verify all live routes or Google indexing.
+
+## Tool and accessibility continuation
+
+Secret Key Generator now rejects empty, fractional or out-of-range lengths with a visible error instead of silently clamping or producing an empty result. Image Rotator and shared image filters clear prior output when a new file is selected or processing fails. Shared error notices use the alert role. Mobile-sized browser smoke tests cover invalid and 16-character hexadecimal secret lengths, and clearing old downloads on replacement for the rotator and grayscale filter. Lint, typecheck, production build and both browser smoke suites passed. Keyboard/screen-reader testing and other image formats remain outstanding.
+
+A one-run local unthrottled performance baseline is recorded in SEO_AUDIT.md; it is not real-user Core Web Vitals data. No performance improvement is claimed.

@@ -68,3 +68,7 @@ The local integration now refuses service redirects, caps image response size an
 ## Structured-data follow-up
 
 Removed the hard-coded article author and shared publication/modification dates because the article registry does not provide them. Removed the unverified founding date and fallback contact email; configured contact information is retained when present. Removed a WebSite SearchAction whose query parameter is not supported by the homepage. Inline JSON-LD now escapes less-than signs to prevent prematurely closing the script. Schema semantics, visible-content matching, and production validation still need broader review.
+
+## Local performance baseline — 2026-12-03
+
+A single local production-build run in headless Edge at 390 × 844, with the Google Tag Manager request blocked, measured the following encoded JavaScript resource bytes by browser Resource Timing after network idle: homepage 330,092 bytes (21 files), Date Difference Calculator 324,282 bytes (21 files), Image to PDF Converter 326,551 bytes (22 files), and Markdown Editor 343,775 bytes (22 files). Decoded HTML was respectively 550,310, 136,106, 140,883 and 147,416 bytes. These are local, unthrottled, single-run lab observations and do not measure real-user LCP, INP or CLS. Encoding, cache, device and network alter actual results. The sampled tool pages share a substantial JS baseline; tool router modules lazy-load category implementations, but further bundle attribution and repeatable before/after measurement are needed before changing the architecture.

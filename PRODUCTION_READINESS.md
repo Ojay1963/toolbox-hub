@@ -43,3 +43,9 @@ The local screenshot response boundary rejects redirects from the configured ser
 
 
 Structured-data follow-up removed unsupported author/date, founding date and fallback contact claims, and the unsupported search action. Validate production output after an approved deployment. A simulated-clock unit test now covers screenshot-body timeout cancellation; external screenshot-service and real network behavior remain unverified.
+
+## Live verification after GitHub deployment
+
+On 2026-12-03, read-only HTTP checks against the public site showed: the www HTTPS homepage, robots.txt, sitemap.xml, Markdown Editor, and 100 KB compressor variant returned 200; a deliberately invalid route returned 404. The sitemap response was application/xml, contained the standard namespace and 307 unique www HTTPS URLs (a full XML schema validation was not performed). robots.txt references the expected sitemap. The inspected homepage and tool pages had one H1 and correct www canonical links. The compressor page contained the new size-limit explanation, confirming that change is live.
+
+HTTP non-www redirects first to HTTPS non-www (308), then to www HTTPS (307). HTTPS non-www redirects to www HTTPS with 307. Both reach the preferred origin; review the hosting redirect configuration if a permanent single-hop canonical redirect is desired. The source of these hosting-level redirects was not verified. No broad production crawl, interactive-tool validation, screenshot-service security test or deployment-environment inspection was performed.

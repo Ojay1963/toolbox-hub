@@ -2952,10 +2952,17 @@ export function SecretKeyGeneratorTool() {
   const [length, setLength] = useState(48);
   const [format, setFormat] = useState<"base64url" | "hex">("base64url");
   const [output, setOutput] = useState("");
+  const [error, setError] = useState("");
   const { copied, copy } = useCopyToClipboard();
 
   function handleGenerate() {
-    const safeLength = Math.max(16, Math.min(128, length));
+    if (!Number.isInteger(length) || length < 16 || length > 128) {
+      setOutput("");
+      setError("Enter a whole number between 16 and 128 characters.");
+      return;
+    }
+    setError("");
+    const safeLength = length;
     if (format === "hex") {
       const bytes = crypto.getRandomValues(new Uint8Array(Math.ceil(safeLength / 2)));
       setOutput(Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("").slice(0, safeLength));
@@ -2980,15 +2987,16 @@ export function SecretKeyGeneratorTool() {
         </Field>
       </div>
       <button type="button" className={buttonClass} onClick={handleGenerate}>Generate secret key</button>
-      {!output ? (
+      {error ? <Notice tone="error">{error}</Notice> : null}
+      {!output && !error ? (
         <EmptyState title="No secret key generated yet" description="Choose a length and format, then generate a random secret locally in the browser." />
-      ) : (
+      ) : output ? (
         <>
           <OutputBlock title="Generated secret key" value={output} />
           <button type="button" className={buttonClass} onClick={() => copy("secret key", output)}>Copy key</button>
           {copied ? <Notice tone="success">Copied {copied} to your clipboard.</Notice> : null}
         </>
-      )}
+      ) : null}
     </ToolShell>
   );
 }

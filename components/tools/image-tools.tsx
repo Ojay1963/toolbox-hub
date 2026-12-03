@@ -1101,6 +1101,7 @@ export function ImageRotatorTool() {
       });
       setError("");
     } catch (err) {
+      setProcessed(null);
       setError(err instanceof Error ? err.message : "Unable to rotate this image.");
     }
   }
@@ -1108,7 +1109,7 @@ export function ImageRotatorTool() {
   return (
     <ToolShell title="Image Rotator" description="Rotate supported image files by 90, 180, or 270 degrees directly in the browser.">
       <Field label="Supported file types" hint="JPG, PNG, WebP">
-        <input type="file" accept={supportedTypes} onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
+        <input type="file" accept={supportedTypes} onChange={(event) => { setFile(event.target.files?.[0] ?? null); setProcessed(null); setError(""); }} />
       </Field>
       <Field label="Rotation angle">
         <select className="w-full rounded-2xl border border-[color:var(--border)] bg-white px-4 py-3 text-sm outline-none transition focus:border-[color:var(--primary)]" value={angle} onChange={(event) => setAngle(parseNumberInput(event.target.value))}>
@@ -1677,6 +1678,7 @@ function FilterImageTool({
       setProcessed(next);
       setError("");
     } catch (err) {
+      setProcessed(null);
       setError(err instanceof Error ? err.message : "Unable to process this image.");
     }
   }
@@ -1684,7 +1686,7 @@ function FilterImageTool({
   return (
     <ToolShell title={title} description={description}>
       <Field label="Supported file types" hint="JPG, PNG, WebP">
-        <input type="file" accept={supportedTypes} onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
+        <input type="file" accept={supportedTypes} onChange={(event) => { setFile(event.target.files?.[0] ?? null); setProcessed(null); setError(""); }} />
       </Field>
       <Field label={filterLabel}>
         <input className="w-full" type="range" min={min} max={max} step={step} value={value} onChange={(event) => onChange(parseNumberInput(event.target.value))} />

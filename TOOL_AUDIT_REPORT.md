@@ -39,3 +39,7 @@ These smoke tests do not establish full functionality, WCAG compliance, actual G
 | Cron Expression Generator | Added integer/range validation including weekday. Smoke tested daily output and invalid weekday. | Test all modes, validation boundaries, timezone expectations and accessibility. |
 
 No claim is made that these changes explain Google indexing decisions. These are limited smoke tests, not comprehensive individual audits.
+
+## Additional targeted checks
+
+Secret Key Generator: 15 and blank lengths show an announced error; a 16-character hex result matched the expected format in a mobile-sized Edge smoke test. Further boundary, randomness, and accessibility testing remains. Image Rotator and Image Grayscale Converter: selecting a replacement PNG now removes the previous download; additional formats, output pixels and race conditions remain to be tested. Error notices use an alert role, but this alone does not establish screen-reader accessibility.
