@@ -139,10 +139,8 @@ function DetectorScannerTool({
   const timeoutRef = useRef<number | null>(null);
   const detectorRef = useRef<BarcodeDetectorInstance | null>(null);
   const uploadPreview = useFilePreview(imageFile);
-  const detectorSupported = useMemo(
-    () => Boolean(getBarcodeDetectorConstructor()) && typeof navigator !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia),
-    [],
-  );
+  const detectorSupported = useMemo(() => Boolean(getBarcodeDetectorConstructor()), []);
+  const cameraSupported = detectorSupported && typeof navigator !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia);
 
   function stopCamera() {
     if (timeoutRef.current !== null) {
@@ -229,8 +227,10 @@ function DetectorScannerTool({
     try {
       detectorRef.current = new Detector({ formats });
       const bitmap = await createImageBitmap(imageFile);
-      const codes = await detectorRef.current.detect(bitmap);
-      if ("close" in bitmap && typeof bitmap.close === "function") {
+      let codes: Awaited<ReturnType<BarcodeDetectorInstance["detect"]>>;
+      try {
+        codes = await detectorRef.current.detect(bitmap);
+      } finally {
         bitmap.close();
       }
       if (!codes.length) {
@@ -253,7 +253,7 @@ function DetectorScannerTool({
       <Notice>Camera scanning stays local in the browser. Uploaded images are processed in the current tab and are not sent anywhere.</Notice>
       {!detectorSupported ? <Notice tone="error">Live scanning depends on the browser Barcode Detector API. If it is unavailable, this tool cannot scan codes locally yet.</Notice> : null}
       <div className="flex flex-wrap gap-3">
-        <button type="button" className={buttonClass} onClick={startCamera} disabled={!detectorSupported || isScanning}>Start camera scan</button>
+        <button type="button" className={buttonClass} onClick={startCamera} disabled={!cameraSupported || isScanning}>Start camera scan</button>
         <button type="button" className={secondaryButtonClass} onClick={stopCamera} disabled={!isScanning}>Stop camera</button>
       </div>
       <div className="rounded-2xl bg-stone-50 p-4">

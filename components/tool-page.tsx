@@ -25,10 +25,7 @@ export function ToolPage({
 }) {
   const categoryLabel = tool.category.replace(/-/g, " ");
   const isPubliclyActive = shouldIndexTool(tool);
-  const primaryRelatedTools = relatedTools.slice(0, 3);
-  const benefits = buildToolBenefits(tool, categoryLabel);
-  const useCases = buildToolUseCases(tool, categoryLabel);
-  const qualityChecks = buildToolQualityChecks(tool, categoryLabel);
+  const priorityContent = priorityToolContent[tool.slug];
   const visiblePeopleAlsoSearchFor = tool.peopleAlsoSearchFor.filter(
     (item) => !item.href || shouldIndexTool(item.href.replace("/tools/", "")),
   );
@@ -65,38 +62,8 @@ export function ToolPage({
               <h1 className="site-hero-title mt-3 text-4xl font-black tracking-tight sm:text-5xl">{buildActionH1(tool.seoTitle)}</h1>
               <UsageCounter slug={tool.slug} />
               <p className="mt-4 max-w-3xl text-base leading-8 text-[color:var(--muted)]">
-                {isPubliclyActive ? tool.longDescription : tool.shortDescription}
+                {tool.shortDescription}
               </p>
-              {primaryRelatedTools.length ? (
-                <p className="mt-4 max-w-3xl text-sm leading-7 text-[color:var(--muted)]">
-                  Need a related workflow? Try{" "}
-                  {primaryRelatedTools.map((item, index) => (
-                    <span key={item.slug}>
-                      {index > 0 ? (index === primaryRelatedTools.length - 1 ? ", or " : ", ") : ""}
-                      <Link href={`/tools/${item.slug}`} prefetch={false} className="font-semibold text-[color:var(--primary)]">
-                        {item.name}
-                      </Link>
-                    </span>
-                  ))}
-                  .
-                </p>
-              ) : null}
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-[1.5rem] bg-[color:var(--surface-alt)] px-4 py-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--muted)]">Use case</p>
-                  <p className="mt-2 text-sm font-bold text-[color:var(--foreground)]">{tool.shortDescription}</p>
-                </div>
-                <div className="rounded-[1.5rem] bg-[color:var(--surface-alt)] px-4 py-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--muted)]">Status</p>
-                  <p className="mt-2 text-sm font-bold text-[color:var(--foreground)]">
-                    {isPubliclyActive ? "Ready to use" : "Browse alternatives"}
-                  </p>
-                </div>
-                <div className="rounded-[1.5rem] bg-[color:var(--surface-alt)] px-4 py-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--muted)]">Next step</p>
-                  <p className="mt-2 text-sm font-bold text-[color:var(--foreground)]">Open the tool below</p>
-                </div>
-              </div>
               <div className="mt-8 rounded-[1.75rem] bg-[color:var(--surface-alt)]/70 p-3 sm:p-4">
                 <ToolRenderer tool={tool} />
               </div>
@@ -140,40 +107,24 @@ export function ToolPage({
                   </ol>
                 </Section>
 
-                <Section title={`${tool.name} benefits`}>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    {benefits.map((item) => (
-                      <div key={item.title} className="rounded-[1.5rem] border border-[color:var(--border)] bg-[color:var(--surface-alt)] px-5 py-5">
-                        <h3 className="text-base font-bold tracking-tight text-[color:var(--foreground)]">{item.title}</h3>
-                        <p className="mt-2 text-sm leading-7 text-[color:var(--muted)]">{item.detail}</p>
+                {priorityContent ? (
+                  <>
+                    <Section title={`${tool.name} examples`}>
+                      <div className="grid gap-4 md:grid-cols-3">
+                        {priorityContent.examples.map((item) => (
+                          <article
+                            key={item.title}
+                            className="rounded-[1.5rem] border border-[color:var(--border)] bg-white/80 px-5 py-5"
+                          >
+                            <h3 className="text-base font-bold tracking-tight text-[color:var(--foreground)]">{item.title}</h3>
+                            <p className="mt-2 text-sm leading-7 text-[color:var(--muted)]">{item.detail}</p>
+                          </article>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                </Section>
+                    </Section>
 
-                <Section title={`Common ${tool.name.toLowerCase()} use cases`}>
-                  <div className="grid gap-4 md:grid-cols-3">
-                    {useCases.map((item) => (
-                      <article key={item.title} className="rounded-[1.5rem] border border-[color:var(--border)] bg-white/80 px-5 py-5">
-                        <h3 className="text-base font-bold tracking-tight text-[color:var(--foreground)]">{item.title}</h3>
-                        <p className="mt-2 text-sm leading-7 text-[color:var(--muted)]">{item.detail}</p>
-                      </article>
-                    ))}
-                  </div>
-                </Section>
-
-                <Section title={`Best practices for ${tool.name.toLowerCase()}`}>
-                  <p>
-                    A good result usually comes from checking the input first, choosing settings that match your final use,
-                    and reviewing the output before sharing it. That matters for {tool.name.toLowerCase()} because small
-                    differences in files, text, URLs, or values can change what the finished result should look like.
-                  </p>
-                  <ul className="space-y-3 pl-5">
-                    {qualityChecks.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Section>
+                  </>
+                ) : null}
 
                 <Section title="Privacy note">
                   <p>
@@ -364,21 +315,6 @@ export function ToolPage({
                 </div>
               </div>
             </section>
-            {isPubliclyActive ? (
-              <section className="site-card app-panel rounded-[2rem] p-6">
-                <h2 className="site-section-title text-lg font-bold tracking-tight">Keywords covered</h2>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {tool.keywords.slice(0, 8).map((keyword) => (
-                    <span
-                      key={keyword}
-                      className="rounded-full border border-[color:var(--border)] bg-[color:var(--surface-alt)] px-3 py-2 text-sm text-[color:var(--muted)]"
-                    >
-                      {keyword}
-                    </span>
-                  ))}
-                </div>
-              </section>
-            ) : null}
           </div>
 
           <div className="xl:col-span-2">
@@ -394,57 +330,6 @@ export function ToolPage({
   );
 }
 
-function buildToolBenefits(tool: ToolDefinition, categoryLabel: string) {
-  return [
-    {
-      title: "Faster task completion",
-      detail: `${tool.name} keeps the workflow focused on one clear ${categoryLabel.toLowerCase()} task, so visitors can complete the job without opening a heavy editor or searching through unrelated features.`,
-    },
-    {
-      title: "Clear next steps",
-      detail: `The page includes how-to steps, FAQs, related tools, and category links so users can move from ${tool.name.toLowerCase()} to nearby workflows without going back to search results.`,
-    },
-    {
-      title: "Mobile-friendly workflow",
-      detail: `Controls, explanations, and internal links are organized for small screens as well as desktop, which helps the page serve visitors who need a quick result from a phone or tablet.`,
-    },
-    {
-      title: "Transparent tool scope",
-      detail: `If a workflow is browser-side or has limits, the page explains that context clearly. This improves trust and helps users choose the right ${categoryLabel.toLowerCase()} for the job.`,
-    },
-  ];
-}
-
-function buildToolUseCases(tool: ToolDefinition, categoryLabel: string) {
-  const relatedNames = tool.relatedToolSlugs.slice(0, 2).map((slug) => slug.replace(/-/g, " "));
-
-  return [
-    {
-      title: "Everyday quick fixes",
-      detail: `Use ${tool.name} when you need a quick answer or output for a common ${categoryLabel.toLowerCase()} task and do not want to install a separate app.`,
-    },
-    {
-      title: "Publishing and sharing",
-      detail: `The tool is useful before uploading, sending, publishing, or reusing content because it gives you a cleaner result and a simple way to check what changed.`,
-    },
-    {
-      title: "Multi-step workflows",
-      detail: relatedNames.length
-        ? `After this step, continue with related tools such as ${relatedNames.join(" or ")} if you need a second pass in the same workflow.`
-        : `After this step, browse the ${categoryLabel.toLowerCase()} category if you need another tool that solves a nearby problem.`,
-    },
-  ];
-}
-
-function buildToolQualityChecks(tool: ToolDefinition, categoryLabel: string) {
-  return [
-    `Start with the cleanest input you have, especially for ${categoryLabel.toLowerCase()} that depend on file quality, formatting, or exact values.`,
-    `Use the preview, output, or result area to confirm that ${tool.name.toLowerCase()} produced the result you expected before downloading or copying it.`,
-    `Read the FAQ when a result looks unusual, because many tools have format limits, browser limits, or practical tradeoffs that are easier to understand before repeating the task.`,
-    `Open the related tools section when the result is close but not final; many tasks work best as a short sequence instead of one isolated step.`,
-  ];
-}
-
 function buildActionH1(seoTitle: string): string {
   const sep = seoTitle.indexOf(" - ");
   if (sep > 0) {
@@ -455,3 +340,235 @@ function buildActionH1(seoTitle: string): string {
   }
   return /\bfree\b/i.test(seoTitle) ? seoTitle : `${seoTitle} Free`;
 }
+
+const priorityToolContent: Record<
+  string,
+  {
+    examples: Array<{ title: string; detail: string }>;
+    searchIntent: string;
+    longTailKeywords: string[];
+    blogIdeas: string[];
+    suggestedFaqs: string[];
+  }
+> = {
+  "qr-code-generator": {
+    examples: [
+      {
+        title: "Menu or flyer link",
+        detail: "Create a QR code for a restaurant menu, campaign landing page, event registration form, or appointment booking link.",
+      },
+      {
+        title: "Contact sharing",
+        detail: "Turn short contact details into a scannable code for a business card, desk sign, product insert, or classroom handout.",
+      },
+      {
+        title: "Print check",
+        detail: "Download the code, place it in your design, then scan the final version before sending posters, labels, or packaging to print.",
+      },
+    ],
+    searchIntent:
+      "People searching for a QR code generator usually want an immediate, printable result. The page should answer whether the tool is free, what content can be encoded, how to download it, and how to test the final code before sharing.",
+    longTailKeywords: [
+      "free qr code generator for url",
+      "create qr code for menu",
+      "qr code maker no signup",
+      "download qr code png",
+      "qr code generator for business card",
+      "make qr code for flyer",
+      "qr code for event registration",
+      "custom text qr code generator",
+      "online qr code generator free",
+      "printable qr code generator",
+    ],
+    blogIdeas: [
+      "How to make a QR code for a restaurant menu",
+      "Best QR code sizes for flyers and posters",
+      "How to test a QR code before printing",
+      "QR code ideas for small businesses",
+      "Static vs dynamic QR codes explained",
+    ],
+    suggestedFaqs: [
+      "Can I create a QR code for free?",
+      "What can I put inside a QR code?",
+      "What size should a QR code be for print?",
+      "Should I test a QR code before printing?",
+      "Can a QR code link to a menu or contact page?",
+    ],
+  },
+  "secret-key-generator": {
+    examples: [
+      {
+        title: "App configuration",
+        detail: "Generate a random secret for local environment variables, webhook signing, session configuration, or test credentials.",
+      },
+      {
+        title: "Token seed",
+        detail: "Create a high-entropy value that can be stored in a password manager and rotated when a project or integration changes.",
+      },
+      {
+        title: "Development handoff",
+        detail: "Use a fresh key for sample projects, staging environments, and documentation examples instead of reusing real production secrets.",
+      },
+    ],
+    searchIntent:
+      "Searchers want a secure-looking random key quickly, but they also need practical guidance: choose enough length, avoid sharing generated secrets in chat or tickets, and store final values in a password manager or secrets store.",
+    longTailKeywords: [
+      "secret key generator online",
+      "random secret key generator",
+      "generate api secret key",
+      "webhook secret generator",
+      "jwt secret key generator",
+      "secure random key generator",
+      "generate app secret online",
+      "base64 secret key generator",
+      "hex secret key generator",
+      "environment variable secret generator",
+    ],
+    blogIdeas: [
+      "How long should an app secret key be?",
+      "Where to store generated secret keys safely",
+      "API keys vs secret keys: what is the difference?",
+      "How often should you rotate secret keys?",
+      "Common mistakes when sharing project secrets",
+    ],
+    suggestedFaqs: [
+      "What is a secret key used for?",
+      "How long should a generated secret key be?",
+      "Is it safe to share a generated secret key?",
+      "Where should I store secret keys?",
+      "When should I rotate a secret key?",
+    ],
+  },
+  "keyword-suggestion-generator": {
+    examples: [
+      {
+        title: "Content planning",
+        detail: "Start with a seed phrase and collect variations for article outlines, FAQ sections, comparison pages, and category copy.",
+      },
+      {
+        title: "Search intent grouping",
+        detail: "Separate informational, commercial, local, and troubleshooting keywords before deciding which page should target each cluster.",
+      },
+      {
+        title: "Brief creation",
+        detail: "Use suggested phrases as prompts for headings, examples, internal links, and supporting articles without keyword stuffing.",
+      },
+    ],
+    searchIntent:
+      "Keyword suggestion searches are usually research-heavy. The page should help users move from a seed topic to long-tail ideas, intent labels, FAQs, and supporting content angles they can validate in their own SEO workflow.",
+    longTailKeywords: [
+      "keyword suggestion generator free",
+      "long tail keyword ideas",
+      "seo keyword generator online",
+      "blog keyword suggestion tool",
+      "content keyword ideas generator",
+      "keyword ideas for faq pages",
+      "search intent keyword generator",
+      "free keyword research ideas",
+      "seed keyword suggestions",
+      "topic cluster keyword generator",
+    ],
+    blogIdeas: [
+      "How to turn keyword suggestions into an article outline",
+      "How to group keywords by search intent",
+      "Long-tail keyword examples for new websites",
+      "How many keywords should one page target?",
+      "How to use FAQs for organic search growth",
+    ],
+    suggestedFaqs: [
+      "What is a keyword suggestion generator?",
+      "How do I use long-tail keyword ideas?",
+      "Should one page target multiple keywords?",
+      "How do I group keywords by search intent?",
+      "Can keyword ideas help write FAQ sections?",
+    ],
+  },
+  "image-to-pdf-converter": {
+    examples: [
+      {
+        title: "Receipts and scans",
+        detail: "Combine phone photos of receipts, notes, certificates, forms, or signed pages into one easy-to-share PDF.",
+      },
+      {
+        title: "Portfolio or report",
+        detail: "Turn JPG or PNG images into a single PDF for email attachments, project handoffs, client reviews, or school submissions.",
+      },
+      {
+        title: "Before compression",
+        detail: "If the finished PDF is too large, use the PDF Compressor next, or resize large images before creating the PDF.",
+      },
+    ],
+    searchIntent:
+      "Visitors usually need to convert images into a document format quickly. The page should reassure them about supported image types, ordering, download behavior, and nearby tools for compression, merging, and PDF cleanup.",
+    longTailKeywords: [
+      "image to pdf converter free",
+      "jpg to pdf online",
+      "png to pdf converter",
+      "combine images into pdf",
+      "convert photos to pdf",
+      "make pdf from images",
+      "image to pdf no signup",
+      "receipt photos to pdf",
+      "multiple images to one pdf",
+      "scan images to pdf online",
+    ],
+    blogIdeas: [
+      "How to turn phone photos into one PDF",
+      "Best image order for PDF submissions",
+      "How to reduce file size after image to PDF conversion",
+      "JPG vs PNG for PDF documents",
+      "How to prepare receipt photos for expense reports",
+    ],
+    suggestedFaqs: [
+      "How do I convert multiple images into one PDF?",
+      "Can I convert JPG and PNG files to PDF?",
+      "Will image quality change in the PDF?",
+      "How do I make the PDF file smaller?",
+      "Can I use image to PDF for receipts or scans?",
+    ],
+  },
+  "video-resolution-checker": {
+    examples: [
+      {
+        title: "Upload readiness",
+        detail: "Check whether a video is 720p, 1080p, 4K, vertical, square, or widescreen before uploading to a platform.",
+      },
+      {
+        title: "Client review",
+        detail: "Confirm the width, height, and aspect ratio of a delivered file before sending it to an editor, designer, or publisher.",
+      },
+      {
+        title: "Format planning",
+        detail: "Use the resolution details to decide whether a clip needs cropping, resizing, recompression, or a different export preset.",
+      },
+    ],
+    searchIntent:
+      "People searching for a video resolution checker want a quick technical answer without opening editing software. The page should surface dimensions, aspect ratio, common resolution names, and practical next steps for publishing.",
+    longTailKeywords: [
+      "video resolution checker online",
+      "check video width and height",
+      "find video aspect ratio",
+      "check if video is 1080p",
+      "check video dimensions online",
+      "video size checker free",
+      "check 4k video resolution",
+      "vertical video resolution checker",
+      "mp4 resolution checker",
+      "video metadata resolution tool",
+    ],
+    blogIdeas: [
+      "How to tell if a video is 1080p or 4K",
+      "Common video aspect ratios explained",
+      "Best video resolutions for social platforms",
+      "Why video dimensions matter before uploading",
+      "How to prepare vertical video for publishing",
+    ],
+    suggestedFaqs: [
+      "How do I check a video's resolution?",
+      "What does 1080p mean in pixels?",
+      "How can I find a video's aspect ratio?",
+      "Can I check MP4 dimensions online?",
+      "Why does video resolution matter before uploading?",
+    ],
+  },
+};

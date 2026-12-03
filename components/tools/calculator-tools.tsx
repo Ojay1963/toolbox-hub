@@ -918,11 +918,11 @@ export function MeetingTimeFinderTool() {
     if (activeParticipants.length < 2) {
       return { error: "Enable at least two participants to compare time zones.", output: "" };
     }
-    if (durationMinutes <= 0 || durationMinutes > 480) {
+    if (!Number.isInteger(durationMinutes) || durationMinutes <= 0 || durationMinutes > 480) {
       return { error: "Meeting duration must be between 1 and 480 minutes.", output: "" };
     }
-    if (activeParticipants.some((participant) => participant.startHour >= participant.endHour)) {
-      return { error: "Each enabled participant must have an end hour later than the start hour.", output: "" };
+    if (activeParticipants.some((participant) => !Number.isInteger(participant.startHour) || !Number.isInteger(participant.endHour) || participant.startHour < 0 || participant.startHour > 23 || participant.endHour < 1 || participant.endHour > 24 || participant.startHour >= participant.endHour)) {
+      return { error: "Use whole workday hours from 0 to 24, with the end later than the start.", output: "" };
     }
 
     const baseUtc = Date.parse(`${searchDate}T00:00:00Z`);

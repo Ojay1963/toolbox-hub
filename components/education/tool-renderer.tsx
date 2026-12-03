@@ -2130,10 +2130,11 @@ function RatioCalculatorTool() {
   const [left, setLeft] = useState("4");
   const [right, setRight] = useState("8");
   const { copied, handleCopy } = useCopyFeedback();
-  const a = parseNumber(left);
-  const b = parseNumber(right);
-  const divisor = gcd(a, b);
-  const summary = `Simplified ratio: ${a / divisor}:${b / divisor}`;
+  const a = Number(left);
+  const b = Number(right);
+  const valid = left.trim() !== "" && right.trim() !== "" && Number.isSafeInteger(a) && Number.isSafeInteger(b) && (a !== 0 || b !== 0);
+  const divisor = valid ? gcd(a, b) : 1;
+  const summary = valid ? `Simplified ratio: ${a / divisor}:${b / divisor}` : "Enter two whole numbers; both cannot be zero.";
 
   return (
     <Workspace title="Ratio Calculator" description="Simplify a ratio and quickly see its lowest terms.">
@@ -2147,8 +2148,8 @@ function RatioCalculatorTool() {
       </div>
       <ActionBar copied={copied} onCopy={() => void handleCopy(summary)} onReset={() => { setLeft("4"); setRight("8"); }} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <ResultCard label="Simplified Ratio" value={`${a / divisor}:${b / divisor}`} />
-        <ResultCard label="Scale Factor" value={String(divisor)} />
+        <ResultCard label="Simplified Ratio" value={valid ? `${a / divisor}:${b / divisor}` : "Enter two whole numbers, not both zero"} />
+        <ResultCard label="Scale Factor" value={valid ? String(divisor) : "?"} />
       </div>
     </Workspace>
   );

@@ -22,6 +22,9 @@ import {
 } from "@/lib/tools";
 
 function buildToolPageTitle(seoTitle: string, toolName: string): string {
+  const priorityTitle = priorityToolMetadata[toolName]?.title;
+  if (priorityTitle) return priorityTitle;
+
   const base = seoTitle.trim().length >= 20 ? seoTitle : `${toolName} Online Free`;
   if (base.includes("Toolbox Hub")) return base;
   const sep = base.indexOf(" - ");
@@ -31,6 +34,34 @@ function buildToolPageTitle(seoTitle: string, toolName: string): string {
   }
   return `${base} — No Signup | Toolbox Hub`;
 }
+
+const priorityToolMetadata: Record<string, { title: string; description: string }> = {
+  "QR Code Generator": {
+    title: "Free QR Code Generator Online — Create QR Codes Fast | Toolbox Hub",
+    description:
+      "Create a free QR code for a URL, text, menu, contact card, flyer, or event page. Download a clean QR code instantly with no signup.",
+  },
+  "Secret Key Generator": {
+    title: "Secret Key Generator — Create Secure Random Keys Online | Toolbox Hub",
+    description:
+      "Generate secure random secret keys for apps, APIs, tokens, and test environments. Choose a key length, copy the result, and use it with no signup.",
+  },
+  "Keyword Suggestion Generator": {
+    title: "Keyword Suggestion Generator — Free Long-Tail Keyword Ideas | Toolbox Hub",
+    description:
+      "Generate keyword ideas, long-tail variations, and search intent prompts for SEO research, content briefs, ads, and topic planning.",
+  },
+  "Image to PDF Converter": {
+    title: "Image to PDF Converter — Convert JPG & PNG to PDF Free | Toolbox Hub",
+    description:
+      "Convert images to a PDF online for sharing, printing, forms, receipts, and reports. Add JPG or PNG files and download a clean PDF.",
+  },
+  "Video Resolution Checker": {
+    title: "Video Resolution Checker — Check Video Size, Width & Height | Toolbox Hub",
+    description:
+      "Check a video's resolution, width, height, aspect ratio, and display size online before uploading, editing, publishing, or sharing.",
+  },
+};
 
 export function generateStaticParams() {
   return tools.map((tool) => ({ slug: tool.slug }));
@@ -50,9 +81,10 @@ export async function generateMetadata({
   const canonicalSlug = getCanonicalToolSlug(tool.slug);
   const shouldIndex = shouldIndexTool(tool);
   const title = buildToolPageTitle(tool.seoTitle, tool.name);
-  const description = tool.seoDescription.trim().length >= 110
+  const priorityDescription = priorityToolMetadata[tool.name]?.description;
+  const description = priorityDescription ?? (tool.seoDescription.trim().length >= 110
     ? tool.seoDescription
-    : `${tool.shortDescription} Use ${tool.name.toLowerCase()} online with clear steps, related tools, FAQs, and a browser-first workflow on Toolbox Hub.`;
+    : `${tool.shortDescription} Use ${tool.name.toLowerCase()} online with clear steps, related tools, FAQs, and a browser-first workflow on Toolbox Hub.`);
 
   return buildMetadata({
     title,
@@ -92,7 +124,7 @@ export default async function ToolDetailPage({
   const categoryRecentTools = getRecentTools(4, tool.category).filter((item) => item.slug !== tool.slug);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", pathname: "/" },
-    { name: "Tools", pathname: "/tools" },
+    { name: tool.category.replace(/-/g, " "), pathname: `/category/${tool.category}` },
     { name: tool.name, pathname: `/tools/${tool.slug}` },
   ]);
   const faqJsonLd = shouldIndex

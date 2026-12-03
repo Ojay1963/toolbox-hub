@@ -25,9 +25,6 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
-    languages: {
-      en: siteMetadata.siteUrl,
-    },
   },
   openGraph: {
     type: "website",
@@ -68,7 +65,7 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraphJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraphJsonLd).replace(/</g, "\\u003c") }}
         />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-GDX4V7CQD2"

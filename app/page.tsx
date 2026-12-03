@@ -10,10 +10,11 @@ import { FaqList } from "@/components/ui/faq-list";
 import { getEducationHomepageSpotlight } from "@/lib/education-tools";
 import { getTodayIndex } from "@/lib/engagement-store";
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildFaqJsonLd, buildGraphJsonLd, buildMetadata } from "@/lib/seo";
-import { discoveryCategories, getDiscoveryEntries, getDiscoverySuggestedEntries } from "@/lib/tool-discovery";
+import { discoveryCategories, getDiscoveryEntries, getDiscoverySuggestedEntries, getDiscoveryToolCount } from "@/lib/tool-discovery";
 import { getIndexableTools, getPopularTools, getRecentTools, getTool, getTrendingTools, shouldIndexTool, type ToolDefinition } from "@/lib/tools";
 
 const SearchBox = dynamic(() => import("@/components/ui/search-box").then((module) => module.SearchBox));
+const publicToolCount = getDiscoveryToolCount();
 
 const homepageFaq = [
   {
@@ -81,7 +82,7 @@ function getTrustHighlights(toolCount: number) {
 }
 
 export const metadata = buildMetadata({
-  title: "Fast Free Online Tools That Work Instantly — No Signup | Toolbox Hub",
+  title: `Fast Free Online Tools That Work Instantly — ${publicToolCount}+ Tools | Toolbox Hub`,
   description:
     "Free online tools for images, PDFs, text, developers, generators, calculators, and converters. Browser-based, no signup required, and instant results every time.",
   pathname: "/",
@@ -152,7 +153,7 @@ export default function HomePage() {
     <div className="site-shell mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageGraphJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageGraphJsonLd).replace(/</g, "\\u003c") }}
       />
 
       <WelcomeBanner toolCount={publicTools.length} />
@@ -172,7 +173,7 @@ export default function HomePage() {
             Free Online Tools — Images, PDFs, Text, Dev and More
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-[color:var(--muted)]">
-            Toolbox Hub is a collection of 242+ free online tools spanning nine categories — images, PDFs, text,
+            Toolbox Hub is a collection of {publicToolCount}+ free online tools spanning nine categories — images, PDFs, text,
             developer utilities, generators, calculators, converters, and more. Whether you need the{" "}
             <Link href="/tools/image-compressor" className="font-semibold text-[color:var(--primary)]">image compressor</Link>{" "}
             to shrink photos before publishing,{" "}

@@ -8,14 +8,13 @@ function getCanonicalSiteUrl() {
   const rawValue =
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.VERCEL_PROJECT_PRODUCTION_URL ||
-    process.env.VERCEL_URL ||
-    "https://toolboxhubapp.com";
+    "https://www.toolboxhubapp.com";
   const withProtocol = /^https?:\/\//i.test(rawValue) ? rawValue : `https://${rawValue}`;
 
   try {
     return new URL(withProtocol.replace(/\/+$/, ""));
   } catch {
-    return new URL("https://toolboxhubapp.com");
+    return new URL("https://www.toolboxhubapp.com");
   }
 }
 

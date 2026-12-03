@@ -8,15 +8,16 @@ import { CategoryCard } from "@/components/ui/category-card";
 import { ToolCard } from "@/components/ui/tool-card";
 import { getEducationHomepageSpotlight } from "@/lib/education-tools";
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildMetadata } from "@/lib/seo";
-import { discoveryCategories, getDiscoveryEntries, getDiscoverySuggestedEntries } from "@/lib/tool-discovery";
+import { discoveryCategories, getDiscoveryEntries, getDiscoverySuggestedEntries, getDiscoveryToolCount } from "@/lib/tool-discovery";
 import { getIndexableTools, getPopularTools, getRecentTools } from "@/lib/tools";
 
 const SearchBox = dynamic(() => import("@/components/ui/search-box").then((module) => module.SearchBox));
 const CategoryDirectory = dynamic(() => import("@/components/ui/category-directory").then((module) => module.CategoryDirectory));
+const publicToolCount = getDiscoveryToolCount();
 
 export const metadata = buildMetadata({
-  title: "242+ Free Online Tools — No Signup, Instant Results",
-  description: "Browse 242+ free browser-based tools for images, PDFs, text, developers, and more. No account, no install — open any tool and start in seconds.",
+  title: `${publicToolCount}+ Free Online Tools — No Signup, Instant Results`,
+  description: `Browse ${publicToolCount}+ free browser-based tools for images, PDFs, text, developers, and more. No account, no install — open any tool and start in seconds.`,
   pathname: "/tools",
   keywords: ["free online tools", "free online tools directory", "browser-based tools", "image tools online", "pdf tools online", "developer tools online", "no signup tools"],
 });
@@ -74,11 +75,11 @@ export default function ToolsPage() {
     <div className="site-shell mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsCollectionJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsCollectionJsonLd).replace(/</g, "\\u003c") }}
       />
 
       <div id="recent-tools">
@@ -95,9 +96,9 @@ export default function ToolsPage() {
         <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[color:var(--primary-dark)]">
           Tools
         </p>
-        <h1 className="site-hero-title mt-4 text-4xl font-black tracking-tight sm:text-5xl">242+ Free Online Tools — No Signup Required</h1>
+        <h1 className="site-hero-title mt-4 text-4xl font-black tracking-tight sm:text-5xl">{publicToolCount}+ Free Online Tools — No Signup Required</h1>
         <p className="mt-5 max-w-3xl text-base leading-8 text-[color:var(--muted)]">
-          Toolbox Hub collects 242+ browser-based tools across nine categories so you can get things done without installing software or creating an account. Image tools handle compression, resizing, background removal, format conversion, and more — open any image tool and your result is ready in seconds. PDF tools cover merging, splitting, compressing, and converting, all free. Developer tools include a JSON formatter, Base64 encoder, regex tester, and colour picker. Calculators, text utilities, generators, converters, and education tools round out the directory. Every free online tool works directly in your browser: upload a file or paste your content, click run, and download your output. No signup, no subscription, no friction.
+          Toolbox Hub collects {publicToolCount}+ browser-based tools across nine categories so you can get things done without installing software or creating an account. Image tools handle compression, resizing, background removal, format conversion, and more — open any image tool and your result is ready in seconds. PDF tools cover merging, splitting, compressing, and converting, all free. Developer tools include a JSON formatter, Base64 encoder, regex tester, and colour picker. Calculators, text utilities, generators, converters, and education tools round out the directory. Every free online tool works directly in your browser: upload a file or paste your content, click run, and download your output. No signup, no subscription, no friction.
         </p>
         <div className="mt-8 max-w-4xl">
           <SearchBox

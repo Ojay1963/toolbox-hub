@@ -45,8 +45,7 @@ function resolveSiteUrl() {
   return (
     normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL) ||
     normalizeSiteUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
-    normalizeSiteUrl(process.env.VERCEL_URL) ||
-    "https://toolboxhubapp.com"
+    "https://www.toolboxhubapp.com"
   );
 }
 
@@ -108,7 +107,6 @@ export function buildMetadata({
   title,
   description,
   pathname,
-  keywords,
   index = true,
   canonicalPathname,
 }: {
@@ -129,7 +127,6 @@ export function buildMetadata({
       absolute: title,
     },
     description,
-    keywords,
     applicationName: siteMetadata.name,
     authors: [{ name: siteMetadata.name, url: siteMetadata.siteUrl }],
     creator: siteMetadata.name,
@@ -283,11 +280,6 @@ export function buildSoftwareApplicationJsonLd({
       price: "0",
       priceCurrency: "USD",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      ratingCount: "120",
-    },
   };
 }
 
@@ -309,11 +301,6 @@ export function buildWebsiteJsonLd() {
     name: siteMetadata.name,
     url: siteMetadata.siteUrl,
     description: siteMetadata.description,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${siteMetadata.siteUrl}/?q={search_term_string}#search-tools`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -342,11 +329,6 @@ export function buildArticleJsonLd({
     url,
     image: imageUrl,
     inLanguage: "en",
-    author: {
-      "@type": "Person",
-      name: "Ada Okonkwo",
-      url: absoluteUrl("/blog"),
-    },
     publisher: {
       "@type": "Organization",
       name: siteMetadata.name,
@@ -358,31 +340,25 @@ export function buildArticleJsonLd({
         height: 512,
       },
     },
-    ...(publishedAt ? { datePublished: publishedAt, dateModified: publishedAt } : {}),
+    ...(publishedAt ? { datePublished: publishedAt } : {}),
     ...(readingTimeMinutes ? { timeRequired: `PT${readingTimeMinutes}M` } : {}),
   };
 }
 
 export function buildOrganizationJsonLd() {
-  const contactEmail = siteMetadata.contactEmail ?? "ojaydev2010@gmail.com";
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteMetadata.name,
     url: siteMetadata.siteUrl,
     description: siteMetadata.description,
-    foundingDate: "2026",
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl("/icon.png"),
     },
-    // Fill in your social media profile URLs below
-    sameAs: [] as string[],
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: contactEmail,
-      contactType: "customer support",
-    },
-    ...(siteMetadata.contactEmail ? { email: siteMetadata.contactEmail } : {}),
+    ...(siteMetadata.contactEmail ? {
+      email: siteMetadata.contactEmail,
+      contactPoint: { "@type": "ContactPoint", email: siteMetadata.contactEmail, contactType: "customer support" },
+    } : {}),
   };
 }

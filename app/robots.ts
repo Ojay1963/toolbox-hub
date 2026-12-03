@@ -19,11 +19,6 @@ export default function robots(): MetadataRoute.Robots {
           allow: "/",
           disallow: [
             "/api/",
-            "/*?*",
-            "/*?utm_*",
-            "/*?fbclid=*",
-            "/*?gclid=*",
-            "/*?msclkid=*",
             "/_next/data/",
           ],
         }

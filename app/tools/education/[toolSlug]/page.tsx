@@ -77,7 +77,7 @@ export default async function EducationToolDetailPage({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolGraphJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolGraphJsonLd).replace(/</g, "\\u003c") }} />
       <EducationToolPage
         tool={tool}
         relatedTools={relatedTools}

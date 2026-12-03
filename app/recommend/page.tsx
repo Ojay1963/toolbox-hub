@@ -64,13 +64,13 @@ export default function RecommendPage() {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <div className="mb-10 text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[color:var(--primary-dark)]">
-          AI Recommender
+          Tool Finder
         </p>
         <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">
           What do you want to do?
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-[color:var(--muted)]">
-          Describe your task in plain English and the AI will find the best free tools for you from the Toolbox Hub directory.
+          Describe your task in plain English and Toolbox Hub will match it to useful free tools from the directory.
         </p>
       </div>
 
@@ -95,7 +95,7 @@ export default function RecommendPage() {
             disabled={loading || !query.trim()}
             className="rounded-full bg-[color:var(--primary)] px-6 py-3 text-sm font-bold text-white transition hover:bg-[color:var(--primary-dark)] disabled:opacity-50"
           >
-            {loading ? "Finding tools…" : "Find My Tool →"}
+            {loading ? "Finding tools..." : "Find My Tool"}
           </button>
           <span className="text-xs text-[color:var(--muted)]">or try an example:</span>
         </div>
@@ -153,7 +153,7 @@ export default function RecommendPage() {
                       href={`/tools/${rec.slug}`}
                       className="shrink-0 rounded-full bg-[color:var(--primary)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[color:var(--primary-dark)]"
                     >
-                      Open →
+                      Open
                     </Link>
                   </div>
                 </motion.div>
@@ -164,7 +164,7 @@ export default function RecommendPage() {
       </AnimatePresence>
 
       <div className="mt-10 text-center text-xs text-[color:var(--muted)]">
-        Powered by Claude AI · All tools are free, no signup required ·{" "}
+        Directory-based recommendations · All tools are free, no signup required ·{" "}
         <Link href="/tools" className="font-semibold text-[color:var(--primary)]">
           Browse all tools
         </Link>

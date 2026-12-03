@@ -1,7 +1,7 @@
 ﻿"use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   buttonClass,
   EmptyState,
@@ -576,9 +576,9 @@ export function ImageToPdfConverterTool() {
   const [error, setError] = useState("");
   const { copied, copy } = useCopyToClipboard();
 
-  useEffect(() => () => {
-    revokeImageUploads(items);
-  }, [items]);
+  const itemsRef = useRef(items);
+  useEffect(() => { itemsRef.current = items; }, [items]);
+  useEffect(() => () => { revokeImageUploads(itemsRef.current); }, []);
 
   useEffect(() => () => {
     if (download) URL.revokeObjectURL(download.url);
@@ -1569,7 +1569,7 @@ export function PdfBookmarkExtractorTool() {
   return (
     <ToolShell title="PDF Bookmark Extractor" description="Read bookmark or outline entries from supported PDFs locally and review the document navigation structure.">
       <Field label="PDF file">
-        <input type="file" accept="application/pdf" onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
+        <input type="file" accept="application/pdf" onChange={(event) => { setFile(event.target.files?.[0] ?? null); setOutput(""); setError(""); }} />
       </Field>
       <button type="button" className={buttonClass} onClick={handleExtract} disabled={!file}>
         Extract bookmarks

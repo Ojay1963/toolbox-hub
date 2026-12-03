@@ -813,7 +813,7 @@ export function MobileFriendlyCheckerTool() {
   const [result, setResult] = useState<{
     finalUrl: string;
     verdict: string;
-    hasViewportMeta: boolean;
+    viewportPassed: boolean | null;
     performanceScore: number;
     accessibilityScore: number;
     seoScore: number;
@@ -838,7 +838,7 @@ export function MobileFriendlyCheckerTool() {
         data: {
           finalUrl: string;
           verdict: string;
-          hasViewportMeta: boolean;
+          viewportPassed: boolean | null;
           performanceScore: number;
           accessibilityScore: number;
           seoScore: number;
@@ -857,7 +857,7 @@ export function MobileFriendlyCheckerTool() {
   return (
     <ToolShell
       title="Mobile Friendly Checker"
-      description="Check whether a page is mobile-friendly."
+      description="Review mobile signals from a Lighthouse report. These checks are not a complete accessibility or mobile usability assessment."
     >
       <Field
         label="Website URL"
@@ -880,7 +880,7 @@ export function MobileFriendlyCheckerTool() {
           <>
             <OutputBlock title="Verdict" value={result.verdict} multiline={false} />
             <div className="grid gap-4 md:grid-cols-3">
-              <OutputBlock title="Viewport meta" value={result.hasViewportMeta ? "Present" : "Missing"} multiline={false} />
+              <OutputBlock title="Viewport audit" value={result.viewportPassed === null ? "Unavailable" : result.viewportPassed ? "Passed" : "Needs review"} multiline={false} />
               <OutputBlock title="Accessibility score" value={`${formatNumber(result.accessibilityScore, 0)}/100`} multiline={false} />
               <OutputBlock title="SEO score" value={`${formatNumber(result.seoScore, 0)}/100`} multiline={false} />
             </div>

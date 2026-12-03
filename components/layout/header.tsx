@@ -31,7 +31,7 @@ export function Header() {
     { href: "/tools", label: "Tools", icon: "grid" },
     { href: "/#search-tools", label: "Search", icon: "search" },
     { href: "/profile", label: "Profile", icon: "user" },
-    { href: "/recommend", label: "AI", icon: "spark" },
+    { href: "/recommend", label: "Finder", icon: "spark" },
   ] as const;
 
   const pageTitle = pathname.startsWith("/tools/")
@@ -49,7 +49,7 @@ export function Header() {
               : pathname.startsWith("/profile")
                 ? "My Profile"
                 : pathname.startsWith("/recommend")
-                  ? "AI Recommender"
+                  ? "Tool Finder"
                   : "Home";
 
   const isNavActive = (href: string) => {
@@ -96,7 +96,7 @@ export function Header() {
               {[
                 { href: "/", label: "Home" },
                 { href: "/tools", label: "Tools" },
-                { href: "/recommend", label: "AI Finder" },
+                { href: "/recommend", label: "Tool Finder" },
                 { href: "/about", label: "About" },
                 { href: "/blog", label: "Guides" },
               ].map((item) => {

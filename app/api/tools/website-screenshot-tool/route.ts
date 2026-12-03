@@ -1,4 +1,4 @@
-import { enforceRateLimit, fetchScreenshot, jsonError } from "@/lib/server/tool-services";
+import { contentDisposition, enforceRateLimit, fetchScreenshot, jsonError } from "@/lib/server/tool-services";
 import { logToolRouteError } from "@/lib/server/observability";
 
 export const runtime = "nodejs";
@@ -20,7 +20,8 @@ export async function GET(request: Request) {
     return new Response(body, {
       headers: {
         "Content-Type": result.contentType,
-        "Content-Disposition": `attachment; filename="${result.name}"`,
+        "X-Content-Type-Options": "nosniff",
+        "Content-Disposition": contentDisposition(result.name),
       },
     });
   } catch (error) {

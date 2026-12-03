@@ -1,4 +1,4 @@
-import { convertWordToPdf, enforceRateLimit, jsonError, readUploadedFile } from "@/lib/server/tool-services";
+import { contentDisposition, convertWordToPdf, enforceRateLimit, jsonError, readUploadedFile } from "@/lib/server/tool-services";
 import { logToolRouteError } from "@/lib/server/observability";
 
 export const runtime = "nodejs";
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     return new Response(body, {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${result.name}"`,
+        "Content-Disposition": contentDisposition(result.name),
       },
     });
   } catch (error) {

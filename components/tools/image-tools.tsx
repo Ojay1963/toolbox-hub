@@ -741,6 +741,7 @@ export function ImageCompressorTool() {
       setProcessed(next);
       setError("");
     } catch (err) {
+      setProcessed(null);
       setError(err instanceof Error ? err.message : "Unable to compress this image.");
     }
   }
@@ -748,7 +749,7 @@ export function ImageCompressorTool() {
   return (
     <ToolShell title="Image Compressor" description="Compress JPG, PNG, or WebP files locally in the browser. PNG compression is naturally more limited than lossy JPG or WebP compression.">
       <Field label="Supported file types" hint="JPG, PNG, WebP">
-        <input type="file" accept={supportedTypes} onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
+        <input type="file" accept={supportedTypes} onChange={(event) => { setFile(event.target.files?.[0] ?? null); setProcessed(null); setError(""); }} />
       </Field>
       <Field label={`Compression quality (${Math.round(quality * 100)}%)`}>
         <input className="w-full" type="range" min="0.2" max="1" step="0.05" value={quality} onChange={(event) => setQuality(parseNumberInput(event.target.value))} />
@@ -1782,6 +1783,7 @@ export function ImageGrayscaleConverterTool() {
 
 export function ImageCropperProTool() {
   const [file, setFile] = useState<File | null>(null);
+  const [imageSize, setImageSize] = useState<{ width: number; height: number } | null>(null);
   const [cropX, setCropX] = useState(0);
   const [cropY, setCropY] = useState(0);
   const [cropWidth, setCropWidth] = useState(0);
@@ -1799,12 +1801,13 @@ export function ImageCropperProTool() {
         URL.revokeObjectURL(url);
         return;
       }
+      setImageSize({ width: image.width, height: image.height });
       setCropX(0);
       setCropY(0);
       setCropWidth(image.width);
       setCropHeight(image.height);
       URL.revokeObjectURL(url);
-    }).catch(() => undefined);
+    }).catch(() => { if (active) setError("Unable to read this image. Choose a supported image file."); });
     return () => {
       active = false;
     };
@@ -1830,6 +1833,11 @@ export function ImageCropperProTool() {
       return;
     }
 
+    if (!imageSize || ![cropX, cropY, cropWidth, cropHeight].every(Number.isInteger) || cropX < 0 || cropY < 0 || cropX + cropWidth > imageSize.width || cropY + cropHeight > imageSize.height) {
+      setError("Use whole-pixel coordinates and keep the crop area within the image bounds.");
+      return;
+    }
+
     try {
       revokeUrl(processed?.url);
       const next = await processImage({
@@ -1851,7 +1859,7 @@ export function ImageCropperProTool() {
   return (
     <ToolShell title="Image Cropper Pro" description="Crop images with presets and precise size controls.">
       <Field label="Supported file types" hint="JPG, PNG, WebP">
-        <input type="file" accept={supportedTypes} onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
+        <input type="file" accept={supportedTypes} onChange={(event) => { setFile(event.target.files?.[0] ?? null); setImageSize(null); setProcessed(null); setError(""); }} />
       </Field>
       <Field label="Crop preset">
         <select className={imageInputClass()} value={preset} onChange={(event) => setPreset(event.target.value)}>

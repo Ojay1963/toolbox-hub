@@ -31,6 +31,7 @@ const categoryPageTitles: Record<string, string> = {
   "calculator-tools": "Free Calculator Tools — Loan, GPA, Percentage & More | Toolbox Hub",
   "converter-tools": "Free Converter Tools — Unit, Currency & File Converter Online | Toolbox Hub",
   "internet-tools": "Free Internet Tools — DNS Lookup, Speed Test & More | Toolbox Hub",
+  "word-tools": "Free Word Document Tools — Convert DOCX to PDF, HTML, Text & More | Toolbox Hub",
 };
 
 const categoryPageDescriptions: Record<string, string> = {
@@ -42,6 +43,7 @@ const categoryPageDescriptions: Record<string, string> = {
   "calculator-tools": "Free online calculators for loans, GPA, percentages, BMI, age, dates, and everyday math. No signup required. Get instant results in your browser for personal finance, school, and planning.",
   "converter-tools": "Free online converter tools for units, currencies, temperatures, timestamps, and file formats. No signup required. Convert between common values quickly in your browser.",
   "internet-tools": "Free online internet tools for DNS lookups, website speed tests, mobile-friendly checks, and URL inspections. No signup required. Run quick web checks in your browser.",
+  "word-tools": "Free online Word document tools to convert DOCX files to PDF, HTML, plain text, Markdown, JSON, CSV, and more. No signup required. Convert, extract, and analyze Word documents instantly in your browser.",
 };
 
 const categoryActionH1s: Record<string, string> = {
@@ -53,6 +55,7 @@ const categoryActionH1s: Record<string, string> = {
   "calculator-tools": "Free Calculator Tools — Loan Calculator, GPA, Percentage and More",
   "converter-tools": "Free Converter Tools — Unit, Currency and File Converter Online",
   "internet-tools": "Free Internet Tools — DNS Lookup, Speed Test and More",
+  "word-tools": "Free Word Document Tools — Convert DOCX to PDF, HTML, Text and More",
 };
 
 const categoryIntros: Record<string, string> = {
@@ -72,6 +75,8 @@ const categoryIntros: Record<string, string> = {
     "Toolbox Hub converter tools make it fast to switch between units, formats, and values in a free browser-based workflow. Convert length, weight, temperature, area, and speed between metric and imperial units, switch between currencies, change timestamps and time zones, and handle other common conversions without downloading a separate app. Every converter runs in your browser with no signup required so you can get a result immediately. Whether you are checking a recipe measurement, planning an international trip, working on a technical document, or switching between file formats, the tools below cover the most frequently needed conversions in one accessible directory.",
   "internet-tools":
     "Toolbox Hub internet tools help you check, test, and inspect web-related details directly from your browser. Look up DNS records for a domain, test a website's speed and performance, check whether a site is mobile-friendly, inspect URL redirect chains, verify SSL details, and run other lightweight web checks that come up in site management, development, and technical troubleshooting. Each tool is free to use and does not require an account. Whether you are diagnosing a domain issue, preparing a site for launch, checking a live URL, or testing basic web performance, the tools below cover the standard internet checks that developers and site owners need most often.",
+  "word-tools":
+    "Toolbox Hub Word document tools give you a free way to convert, extract, and analyze DOCX files directly in your browser. Convert Word documents to PDF for sharing, HTML for the web, plain text for editing, Markdown for documentation, AsciiDoc for technical docs, JSON for data pipelines, and CSV for spreadsheets. Extract headings, links, tables of contents, sentences, paragraphs, and keyword frequency reports from any document. Get readability scores, reading time estimates, and full document statistics in seconds. All Word tools run without an account or installation — upload your DOCX and download the result immediately.",
 };
 
 const SearchBox = dynamic(() => import("@/components/ui/search-box").then((module) => module.SearchBox));
@@ -427,15 +432,15 @@ export default async function CategoryPage({
     <div className="site-shell mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryCollectionJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryCollectionJsonLd).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryFaqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryFaqJsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
         <CategorySidebar
@@ -557,6 +562,18 @@ export default async function CategoryPage({
           </div>
         </div>
         <div className="mt-6">
+          <details className="mb-6 rounded-2xl border border-[color:var(--border)] p-4">
+            <summary className="cursor-pointer font-semibold">View all {category.name}</summary>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {categoryTools.map((tool) => (
+                <li key={tool.slug}>
+                  <Link href={`/tools/${tool.slug}`} className="text-sm font-medium text-[color:var(--primary)] hover:underline">
+                    {tool.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
           <CategoryDirectory
             tools={categoryTools}
             title="Browse the full category"

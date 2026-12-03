@@ -1,4 +1,4 @@
-import { ToolServiceError, enforceRateLimit, fetchWithTimeout, jsonError, readUploadedFile, requireEnvVar } from "@/lib/server/tool-services";
+import { ToolServiceError, contentDisposition, enforceRateLimit, fetchWithTimeout, jsonError, readUploadedFile, requireEnvVar } from "@/lib/server/tool-services";
 import { logToolRouteError } from "@/lib/server/observability";
 
 export const runtime = "nodejs";
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     return new Response(await response.arrayBuffer(), {
       headers: {
         "Content-Type": response.headers.get("content-type") || "application/pdf",
-        "Content-Disposition": `attachment; filename="${file.name.replace(/\.pdf$/i, "")}-protected.pdf"`,
+        "Content-Disposition": contentDisposition(`${file.name.replace(/\.pdf$/i, "")}-protected.pdf`),
       },
     });
   } catch (error) {

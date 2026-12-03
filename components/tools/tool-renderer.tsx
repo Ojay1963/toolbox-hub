@@ -28,6 +28,7 @@ function buildDynamicRouter(
 const categoryRouterMap: Record<ToolDefinition["category"], ComponentType<{ tool: ToolDefinition }>> = {
   "image-tools": buildDynamicRouter(() => import("@/components/tools/image-tool-router").then((m) => m.ImageToolRouter)),
   "pdf-tools": buildDynamicRouter(() => import("@/components/tools/pdf-tool-router").then((m) => m.PdfToolRouter)),
+  "word-tools": buildDynamicRouter(() => import("@/components/tools/word-tool-router").then((m) => m.WordToolRouter)),
   "text-tools": buildDynamicRouter(() => import("@/components/tools/text-tool-router").then((m) => m.TextToolRouter)),
   "developer-tools": buildDynamicRouter(() => import("@/components/tools/developer-tool-router").then((m) => m.DeveloperToolRouter)),
   "generator-tools": buildDynamicRouter(() => import("@/components/tools/generator-tool-router").then((m) => m.GeneratorToolRouter)),

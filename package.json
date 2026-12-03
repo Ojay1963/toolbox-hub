@@ -6,7 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "audit:seo": "node scripts/seo-audit.mjs",
+    "test:seo": "node --test scripts/seo-regression.test.mjs",
+    "test:priority-smoke": "node scripts/priority-smoke.mjs",
+    "test:unindexed-smoke": "node scripts/unindexed-smoke.mjs",
+    "test:security": "node --test scripts/mobile-security.test.mjs scripts/screenshot-security.test.mjs",
+    "test:schema": "node --test scripts/schema-regression.test.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -3800,8 +3800,8 @@ export function CronExpressionGeneratorTool() {
   const { copied, copy } = useCopyToClipboard();
 
   function handleGenerate() {
-    if (minute < 0 || minute > 59 || hour < 0 || hour > 23) {
-      setError("Minute must be 0-59 and hour must be 0-23.");
+    if (!Number.isInteger(minute) || minute < 0 || minute > 59 || !Number.isInteger(hour) || hour < 0 || hour > 23) {
+      setError("Minute and hour must be whole numbers from 0?59 and 0?23.");
       setOutput("");
       return;
     }
@@ -3810,7 +3810,7 @@ export function CronExpressionGeneratorTool() {
     let description: string;
 
     if (mode === "every-minute") {
-      if (interval < 1 || interval > 59) {
+      if (!Number.isInteger(interval) || interval < 1 || interval > 59) {
         setError("Minute interval must be between 1 and 59.");
         setOutput("");
         return;
@@ -3824,10 +3824,15 @@ export function CronExpressionGeneratorTool() {
       expression = `${minute} ${hour} * * *`;
       description = `Runs every day at ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}.`;
     } else if (mode === "weekly") {
+      if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) {
+        setError("Weekday must be a whole number from 0 to 6.");
+        setOutput("");
+        return;
+      }
       expression = `${minute} ${hour} * * ${weekday}`;
       description = `Runs weekly on weekday ${weekday} at ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}.`;
     } else {
-      if (dayOfMonth < 1 || dayOfMonth > 31) {
+      if (!Number.isInteger(dayOfMonth) || dayOfMonth < 1 || dayOfMonth > 31) {
         setError("Day of month must be between 1 and 31.");
         setOutput("");
         return;
