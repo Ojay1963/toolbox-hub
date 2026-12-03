@@ -13,7 +13,8 @@
     "test:priority-smoke": "node scripts/priority-smoke.mjs",
     "test:unindexed-smoke": "node scripts/unindexed-smoke.mjs",
     "test:security": "node --test scripts/mobile-security.test.mjs scripts/screenshot-security.test.mjs",
-    "test:schema": "node --test scripts/schema-regression.test.mjs"
+    "test:schema": "node --test scripts/schema-regression.test.mjs",
+    "test:availability": "node --test scripts/unavailable-tools.test.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -1467,6 +1467,14 @@ export function isAliasToolSlug(slug: string) {
   return canonicalToolSlugOverrides.has(slug);
 }
 
+export function isToolPubliclyAvailable(toolOrSlug: Pick<ToolDefinition, "slug" | "implementationStatus"> | string) {
+  const tool = typeof toolOrSlug === "string" ? getTool(toolOrSlug) : toolOrSlug;
+  if (!tool || tool.implementationStatus === "coming-soon" || tool.implementationStatus === "planned-local") return false;
+  const canonicalSlug = getCanonicalToolSlug(tool.slug);
+  const canonicalTool = canonicalSlug === tool.slug ? tool : getTool(canonicalSlug);
+  return Boolean(canonicalTool && canonicalTool.implementationStatus !== "coming-soon" && canonicalTool.implementationStatus !== "planned-local" && isToolAvailableOnDeployment(canonicalTool));
+}
+
 export function shouldIndexTool(toolOrSlug: Pick<ToolDefinition, "slug" | "implementationStatus"> | string) {
   const tool = typeof toolOrSlug === "string" ? getTool(toolOrSlug) : toolOrSlug;
   if (!tool) {
@@ -1475,7 +1483,7 @@ export function shouldIndexTool(toolOrSlug: Pick<ToolDefinition, "slug" | "imple
 
   const config = getServiceBackedToolConfig(tool.slug);
 
-  if (tool.implementationStatus === "coming-soon") {
+  if (!isToolPubliclyAvailable(tool)) {
     return false;
   }
 

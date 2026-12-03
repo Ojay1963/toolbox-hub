@@ -1,6 +1,14 @@
-import Link from "next/link";
+import NextLink from "next/link";
+import type { ComponentProps } from "react";
 import type { ReactNode } from "react";
-import { getTool } from "@/lib/tools";
+import { getTool, isToolPubliclyAvailable } from "@/lib/tools";
+
+function Link({ href, children, ...props }: ComponentProps<typeof NextLink>) {
+  if (typeof href === "string" && /^\/tools\/[^/?#]+$/.test(href) && !isToolPubliclyAvailable(href.slice("/tools/".length))) {
+    return <span>{children}</span>;
+  }
+  return <NextLink href={href} {...props}>{children}</NextLink>;
+}
 
 export type BlogFaqItem = {
   question: string;
@@ -2623,5 +2631,6 @@ export function getBlogArticle(slug: string) {
 export function getBlogRelatedTools(slugs: string[]) {
   return slugs
     .map((slug) => getTool(slug))
-    .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool));
+    .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool))
+    .filter(isToolPubliclyAvailable);
 }

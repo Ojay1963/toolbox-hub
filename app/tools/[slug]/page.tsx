@@ -17,6 +17,7 @@ import {
   getTool,
   isAliasToolSlug,
   isExpandedSeoTool,
+  isToolPubliclyAvailable,
   shouldIndexTool,
   tools,
 } from "@/lib/tools";
@@ -64,7 +65,7 @@ const priorityToolMetadata: Record<string, { title: string; description: string 
 };
 
 export function generateStaticParams() {
-  return tools.map((tool) => ({ slug: tool.slug }));
+  return tools.filter(isToolPubliclyAvailable).map((tool) => ({ slug: tool.slug }));
 }
 
 export async function generateMetadata({
@@ -74,7 +75,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tool = getTool(slug);
-  if (!tool) {
+  if (!tool || !isToolPubliclyAvailable(tool)) {
     return {};
   }
 
@@ -108,7 +109,7 @@ export default async function ToolDetailPage({
 }) {
   const { slug } = await params;
   const tool = getTool(slug);
-  if (!tool) {
+  if (!tool || !isToolPubliclyAvailable(tool)) {
     notFound();
   }
   if (isAliasToolSlug(tool.slug)) {
